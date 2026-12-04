@@ -1,0 +1,45 @@
+# Rust / Cargo
+/target/
+**/*.rs.bk
+*.pdb
+
+# Frontend (Trunk / WASM / Node caso exista dentro de crates/frontend ou crates/desktop)
+dist/
+.trunk/
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Tauri (crates/desktop)
+crates/desktop/src-tauri/target/
+crates/desktop/gen/
+
+# Ambiente, segredos e dados locais
+.env
+.env.*
+!.env.example
+!env.example.template
+*.sqlite
+*.sqlite-journal
+*.db
+*.log
+relatorio_alteracoes.txt
+
+# Python (ex.: scripts/get_token.py)
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Editores e sistema operacional
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
