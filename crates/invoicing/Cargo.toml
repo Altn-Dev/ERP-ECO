@@ -1,0 +1,20 @@
+[package]
+name = "ecoERP-invoicing"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+ecoERP-core = { path = "../core" }
+ecoERP-events = { path = "../events" }
+ecoERP-sales = { path = "../sales" }
+ecoERP-products = { path = "../products" }
+serde = { workspace = true }
+chrono = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+
+

@@ -1,0 +1,1 @@
+RUST_LOG=ecoERP_api=debug,ecoERP_api::app::routes::auth=info USE_PERSISTENT_STORES=true DATABASE_URL=postgres://ecoERP:ecoERP@localhost:5432/ecoERP REDIS_URL=redis://localhost:6379 BCRYPT_COST=4 cargo run -p ecoERP-api --features redis

@@ -1,0 +1,21 @@
+[package]
+name = "ecoERP-auth"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+ecoERP-core = { path = "../core" }
+ecoERP-events = { path = "../events" }
+serde = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+thiserror = { workspace = true }
+jsonwebtoken = "9"
+
+[dev-dependencies]
+proptest = { workspace = true }
+
+

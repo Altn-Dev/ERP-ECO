@@ -1,0 +1,55 @@
+[package]
+name = "ecoERP-api"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "ecoERP-api"
+path = "src/main.rs"
+
+[features]
+default = []
+redis = []
+
+[dependencies]
+async-trait = "0.1"
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+ecoERP-observability = { path = "../observability" }
+ecoERP-auth = { path = "../auth" }
+ecoERP-core = { path = "../core" }
+ecoERP-infra = { path = "../infra", features = ["redis"] }
+sqlx = { version = "0.8", features = ["postgres", "runtime-tokio-rustls", "uuid", "chrono", "json"], default-features = false }
+ecoERP-inventory = { path = "../inventory" }
+ecoERP-products = { path = "../products" }
+ecoERP-parties = { path = "../parties" }
+ecoERP-sales = { path = "../sales" }
+ecoERP-invoicing = { path = "../invoicing" }
+ecoERP-purchasing = { path = "../purchasing" }
+ecoERP-accounting = { path = "../accounting" }
+ecoERP-events = { path = "../events" }
+ecoERP-ai = { path = "../ai" }
+
+axum = "0.7"
+tokio = { version = "1", features = ["full"] }
+tower = "0.5"
+tower-http = { version = "0.5", features = ["cors"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+argon2 = "0.5"
+bcrypt = "0.15"
+jsonwebtoken = "9"
+rand = "0.8"
+sha2 = "0.10"
+
+[dev-dependencies]
+reqwest = { version = "0.12", features = ["json"] }

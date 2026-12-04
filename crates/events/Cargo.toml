@@ -1,0 +1,16 @@
+[package]
+name = "ecoERP-events"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+ecoERP-core = { path = "../core" }
+serde = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+serde_json = { workspace = true }
+
+

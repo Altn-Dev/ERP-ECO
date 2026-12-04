@@ -1,0 +1,45 @@
+[package]
+name = "ecoERP-infra"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+default = []
+redis = ["dep:redis"]
+
+[dependencies]
+ecoERP-core = { path = "../core" }
+ecoERP-events = { path = "../events" }
+ecoERP-inventory = { path = "../inventory" }
+ecoERP-parties = { path = "../parties" }
+ecoERP-invoicing = { path = "../invoicing" }
+ecoERP-accounting = { path = "../accounting" }
+ecoERP-products = { path = "../products" }
+ecoERP-sales = { path = "../sales" }
+ecoERP-purchasing = { path = "../purchasing" }
+ecoERP-auth = { path = "../auth" }
+ecoERP-ai = { path = "../ai" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+redis = { version = "0.25", optional = true }
+sqlx = { version = "0.8", features = ["postgres", "runtime-tokio-rustls", "uuid", "chrono", "json", "derive"], default-features = false }
+tokio = { version = "1", features = ["rt"] }
+async-trait = "0.1"
+
+[[bench]]
+name = "event_sourcing_benchmarks"
+harness = false
+
+[dev-dependencies]
+criterion = { workspace = true }
+
+
